@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CASE 18: The Abandoned Village</title>
+<style>
+body {
+    background: #0b0b0b;
+    color: #eaeaea;
+    font-family: monospace;
+    text-align: center;
+    padding: 40px;
+}
+button {
+    background: #1a1a1a;
+    color: #fff;
+    border: 1px solid #555;
+    padding: 10px 18px;
+    margin: 8px;
+    cursor: pointer;
+}
+button:hover {
+    background: #333;
+}
+#box {
+    max-width: 650px;
+    margin: auto;
+}
+.fade {
+    animation: fadeIn 1s;
+}
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+.small {
+    font-size: 14px;
+    color: #aaa;
+}
+</style>
+</head>
+
+<body>
+<div id="box" class="fade">
+<h2>CASE 18</h2>
+<p class="small">Assigned to: Detective Prat</p>
+<p>An abandoned village. No movement. No answers.</p>
+<button onclick="startGame()">Enter</button>
+</div>
+
+<script>
+
+function startGame(){
+document.getElementById("box").innerHTML = `
+<p>You step into the village.</p>
+<p>Wind moves through empty streets.</p>
+<p>Everything feels... paused.</p>
+<br>
+<p class="small">Objective: Investigate the disappearance of Vya</p>
+<button onclick="scene1()">Proceed</button>
+`;
+}
+
+function scene1(){
+document.getElementById("box").innerHTML = `
+<p>Where do you begin?</p>
+<button onclick="houses()">Abandoned Houses</button>
+<button onclick="notes()">Scattered Messages</button>
+<button onclick="center()">Village Center</button>
+`;
+}
+
+function houses(){
+document.getElementById("box").innerHTML = `
+<p>You enter a house.</p>
+<p>Dust everywhere.</p>
+<p>A note remains:</p>
+<p>"she argues more than necessary"</p>
+<p class="small">clue logged</p>
+<button onclick="scene2()">Continue</button>
+`;
+}
+
+function notes(){
+document.getElementById("box").innerHTML = `
+<p>Faded markings on walls:</p>
+<p>"she stays... even when she shouldn't"</p>
+<p class="small">clue logged</p>
+<button onclick="scene2()">Continue</button>
+`;
+}
+
+function center(){
+document.getElementById("box").innerHTML = `
+<p>The center is empty.</p>
+<p>But something about this place feels unfinished.</p>
+<p class="small">clue logged</p>
+<button onclick="scene2()">Continue</button>
+`;
+}
+
+function scene2(){
+document.getElementById("box").innerHTML = `
+<p>This case doesn’t feel routine anymore.</p>
+<p>Why are you still investigating?</p>
+<button onclick="reason()">Duty</button>
+<button onclick="reason()">Curiosity</button>
+<button onclick="reason()">Instinct</button>
+`;
+}
+
+function reason(){
+document.getElementById("box").innerHTML = `
+<p>Not entirely true.</p>
+<p>You stayed because something here felt... worth it.</p>
+<button onclick="sideQuest()">Continue</button>
+`;
+}
+
+function sideQuest(){
+document.getElementById("box").innerHTML = `
+<p class="small">Side Quest Unlocked</p>
+<p>Understand the subject.</p>
+<br>
+<p>What stands out?</p>
+<button onclick="trait()">She doesn’t pretend much</button>
+<button onclick="trait()">She notices things</button>
+<button onclick="trait()">She stays</button>
+`;
+}
+
+function trait(){
+document.getElementById("box").innerHTML = `
+<p>Pattern recognized.</p>
+<p>Not loud. Not obvious.</p>
+<p>But consistent.</p>
+<button onclick="scene3()">Continue</button>
+`;
+}
+
+function scene3(){
+document.getElementById("box").innerHTML = `
+<p>You reach the final location.</p>
+<p>Everything leads here.</p>
+<button onclick="finalScene()">Enter</button>
+`;
+}
+
+function finalScene(){
+document.getElementById("box").innerHTML = `
+<p>She's here.</p>
+<p>Not lost.</p>
+<p>Not waiting to be saved.</p>
+<p>Just... here.</p>
+<br>
+<p>You weren't solving a disappearance.</p>
+<p>You were following something that stayed.</p>
+<br>
+<h2>Case Closed.</h2>
+<p class="small">Good work, Detective Prat.</p>
+<br>
+<p>Happy 18.</p>
+`;
+}
+
+</script>
+</body>
+</html>
